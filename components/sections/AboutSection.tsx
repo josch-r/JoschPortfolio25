@@ -5,10 +5,10 @@ import { GridLayout } from "@/components/layout/GridLayout";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import Link from "next/link";
 
-const revealVariants = {
+const revealVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: (delay: number) => ({
     opacity: 1,

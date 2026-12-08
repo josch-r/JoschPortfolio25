@@ -1,6 +1,6 @@
 "use client";
 
-import { Environment, useProgress, Html } from "@react-three/drei";
+import { Environment, useProgress } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import React, { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
@@ -210,7 +210,7 @@ export function HeroScene() {
         dpr={[1, 1.5]}
         key={sceneState.sceneKey}
       >
-        <Suspense fallback={<Loader />}>
+        <Suspense fallback={null}>
           <Environment
             preset="night"
             background={false}
@@ -239,11 +239,19 @@ export function HeroScene() {
           <PerformanceMonitor onPerformanceIssue={handlePerformanceIssue} />
         </Suspense>
       </Canvas>
+      <Loader />
     </motion.div>
   );
 }
 
+// DOM overlay instead of drei's <Html> inside the Canvas: drei 9's <Html> throws a
+// removeChild error on unmount with @react-three/fiber >= 9.8 (needed for React 19.3).
 function Loader() {
-  const { progress } = useProgress();
-  return <Html center>{Math.round(progress)}%</Html>;
+  const { active, progress } = useProgress();
+  if (!active) return null;
+  return (
+    <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      {Math.round(progress)}%
+    </div>
+  );
 }
